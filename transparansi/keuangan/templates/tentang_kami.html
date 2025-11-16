@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Tentang Kami - With Moms SD Bahagia</title>
+{% load static %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #0f172a;
+        --success: #10b981;
+        --info: #3b82f6;
+        --gray-50: #f8fafc;
+        --gray-100: #f1f5f9;
+        --gray-200: #e2e8f0;
+        --gray-300: #cbd5e1;
+        --gray-800: #1e293b;
+        --shadow-sm: 0 4px 20px rgba(0,0,0,0.08);
+        --shadow-md: 0 12px 40px rgba(0,0,0,0.12);
+        --shadow-lg: 0 25px 60px rgba(0,0,0,0.18);
+        --radius-lg: 28px;
+        --radius-md: 20px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 50%, #c7d2fe 100%);
+        color: #1e293b;
+        min-height: 100vh;
+        padding: 80px 60px;
+        line-height: 1.7;
+    }
+
+    /* Tombol Kembali */
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 28px;
+        background: white;
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 16px;
+        border-radius: var(--radius-md);
+        text-decoration: none;
+        box-shadow: var(--shadow-sm);
+        border: 1.5px solid var(--gray-200);
+        transition: all 0.4s ease;
+        margin-bottom: 50px;
+        backdrop-filter: blur(10px);
+    }
+    .back-btn:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
+        background: #f0f9ff;
+        border-color: var(--info);
+        color: var(--info);
+    }
+    .back-btn i { transition: transform 0.3s; }
+    .back-btn:hover i { transform: translateX(-4px); }
+
+    /* Judul Halaman */
+    .page-title {
+        font-size: 48px;
+        font-weight: 900;
+        text-align: center;
+        background: linear-gradient(90deg, #1e40af, #3b82f6, #6366f1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+        letter-spacing: -1.5px;
+    }
+    .page-subtitle {
+        text-align: center;
+        font-size: 20px;
+        color: #64748b;
+        font-weight: 500;
+        margin-bottom: 70px;
+    }
+
+    /* Card Utama */
+    .about-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 60px 70px;
+        box-shadow: var(--shadow-lg);
+        border: 1.5px solid rgba(99, 102, 241, 0.15);
+        position: relative;
+        overflow: hidden;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+    .about-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 8px;
+        background: linear-gradient(90deg, #3b82f6, #10b981, #8b5cf6);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .about-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    .about-header img {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 6px solid #dbeafe;
+        box-shadow: 0 15px 40px rgba(59,130,246,0.2);
+        margin-bottom: 24px;
+    }
+    .about-header h2 {
+        font-size: 36px;
+        font-weight: 800;
+        color: #111827;
+        margin-bottom: 12px;
+    }
+    .about-header p {
+        font-size: 18px;
+        color: #64748b;
+    }
+
+    .about-content {
+        font-size: 17px;
+        color: #475569;
+        text-align: justify;
+    }
+    .about-content h3 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 40px 0 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .about-content h3 i {
+        font-size: 28px;
+        background: linear-gradient(135deg, #3b82f6, #10b981);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .highlight {
+        background: linear-gradient(120deg, #dbeafe 0%, #fecaca 100%);
+        padding: 30px;
+        border-radius: var(--radius-md);
+        margin: 40px 0;
+        border-left: 6px solid #3b82f6;
+        font-size: 18px;
+        font-weight: 500;
+        color: #1e293b;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+    }
+    .feature-item {
+        background: #f8fafc;
+        padding: 30px;
+        border-radius: var(--radius-md);
+        text-align: center;
+        transition: all 0.4s ease;
+        border: 1px solid var(--gray-200);
+    }
+    .feature-item:hover {
+        transform: translateY(-12px);
+        box-shadow: var(--shadow-md);
+    }
+    .feature-item i {
+        font-size: 48px;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #3b82f6, #10b981);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .feature-item h4 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #111827;
+    }
+
+    @media (max-width: 768px) {
+        body { padding: 40px 20px; }
+        .page-title { font-size: 36px; }
+        .about-card { padding: 40px 30px; }
+        .about-header img { width: 110px; height: 110px; }
+        .about-header h2 { font-size: 28px; }
+    }
+</style>
+</head>
+<body>
+
+<a href="{% url 'dashboard' %}" class="back-btn">
+    Kembali ke Dashboard
+</a>
+
+<div class="page-title">Tentang Kami</div>
+<div class="page-subtitle">Sistem Informasi Keuangan & Transparansi With Moms SD Bahagia</div>
+
+<div class="about-card">
+    <div class="about-header">
+        <img src="{% static 'Gambar_UKK.jpg' %}" alt="Logo With Moms">
+        <h2>With Moms SD Bahagia</h2>
+        <p>Komunitas Orang Tua & Wali Murid yang Peduli Pendidikan</p>
+    </div>
+
+    <div class="about-content">
+        <h3>Tentang Platform Ini</h3>
+        <p>
+            Website ini dibuat khusus untuk memudahkan <strong>pemantauan keuangan sekolah</strong> secara real-time, 
+            meningkatkan <strong>transparansi</strong> penggunaan dana, serta mempererat komunikasi antara sekolah dan orang tua.
+        </p>
+
+        <div class="highlight">
+            <strong>Setiap rupiah yang masuk dan keluar tercatat dengan jelas, akurat, dan dapat diakses kapan saja oleh seluruh wali murid.</strong>
+        </div>
+
+        <h3>Tujuan Utama Kami</h3>
+        <p>
+            Kami percaya bahwa <strong>transparansi adalah fondasi kepercayaan</strong>. Oleh karena itu, platform ini hadir untuk:
+        </p>
+
+        <div class="features">
+            <div class="feature-item">
+                <div>Transparansi</div>
+                <h4>Transparansi Penuh</h4>
+                <p>Setiap transaksi pembayaran iuran dan dukungan sosial dapat dipantau secara langsung</p>
+            </div>
+            <div class="feature-item">
+                <div>Akurasi</div>
+                <h4>Pemantauan Real-time</h4>
+                <p>Data keuangan selalu up-to-date, termasuk sisa anggaran dan progres pengumpulan dana</p>
+            </div>
+            <div class="feature-item">
+                <div>Kepercayaan</div>
+                <h4>Membangun Kepercayaan</h4>
+                <p>Orang tua merasa tenang karena tahu dana anaknya dikelola dengan jujur dan bertanggung jawab</p>
+            </div>
+        </div>
+
+        <h3>Komitmen Kami</h3>
+        <p>
+            With Moms SD Bahagia berkomitmen untuk terus mengembangkan sistem ini agar semakin mudah digunakan, 
+            aman, dan bermanfaat bagi seluruh keluarga besar SD Bahagia. 
+            Bersama kita wujudkan pendidikan yang berkualitas, transparan, dan penuh kasih.
+        </p>
+
+        <p style="text-align:center;margin-top:50px;font-size:18px;color:#3b82f6;font-weight:600;">
+            Terima kasih atas kepercayaan dan dukungan Bapak/Ibu semua ❤️
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

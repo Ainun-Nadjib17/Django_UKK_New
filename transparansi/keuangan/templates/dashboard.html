@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Keuangan - With Moms SD Bahagia</title>
+{% load static %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #111827;
+        --success: #10b981;
+        --info: #3b82f6;
+        --warning: #f59e0b;
+        --light: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-300: #d1d5db;
+        --gray-800: #1f2937;
+        --shadow-sm: 0 4px 15px rgba(0,0,0,0.06);
+        --shadow-md: 0 10px 30px rgba(0,0,0,0.1);
+        --shadow-lg: 0 20px 50px rgba(0,0,0,0.15);
+        --radius: 20px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+        color: #374151;
+        min-height: 100vh;
+    }
+
+    /* SIDEBAR PREMIUM */
+    .sidebar {
+        position: fixed;
+        left: 0; top: 0; bottom: 0;
+        width: 280px;
+        background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+        color: white;
+        z-index: 1000;
+        box-shadow: var(--shadow-lg);
+        backdrop-filter: blur(10px);
+    }
+
+    .logo-box {
+        text-align: center;
+        padding: 32px 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        background: rgba(0,0,0,0.2);
+    }
+    .logo-box img {
+        width: 100px; height: 100px;
+        border-radius: 50%;
+        border: 5px solid rgba(255,255,255,0.15);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .logo-box h3 {
+        margin-top: 16px;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .sidebar a {
+        display: flex;
+        align-items: center;
+        padding: 18px 28px;
+        color: #e2e8f0;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+    .sidebar a i { margin-right: 14px; font-size: 18px; width: 24px; }
+    .sidebar a:hover, .sidebar a.active {
+        background: rgba(255,255,255,0.1);
+        border-left-color: var(--info);
+        padding-left: 36px;
+        backdrop-filter: blur(10px);
+    }
+
+    /* CONTENT AREA */
+    .content {
+        margin-left: 280px;
+        padding: 50px;
+        min-height: 100vh;
+    }
+
+    h1 {
+        font-size: 32px;
+        font-weight: 800;
+        color: #111827;
+        margin-bottom: 40px;
+        background: linear-gradient(90deg, #1e40af, #3b82f6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* WELCOME CARD PREMIUM */
+    .welcome-box {
+        background: white;
+        padding: 35px 40px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        display: flex;
+        align-items: center;
+        font-size: 26px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 40px;
+        border: 1px solid rgba(59, 130, 246, 0.1);
+    }
+    .welcome-box img {
+        width: 80px; height: 80px;
+        border-radius: 50%;
+        margin-right: 25px;
+        border: 4px solid #dbeafe;
+        box-shadow: 0 8px 25px rgba(59,130,246,0.15);
+    }
+
+    /* CARD AKSES CEPAT */
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+        margin: 50px 0;
+    }
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: var(--radius);
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--gray-200);
+        position: relative;
+        overflow: hidden;
+    }
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 6px;
+        border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .card.pembayaran::before { background: var(--success); }
+    .card.dukungan::before { background: var(--info); }
+
+    .card:hover {
+        transform: translateY(-15px);
+        box-shadow: var(--shadow-lg);
+    }
+    .card i {
+        font-size: 60px;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #10b981, #34d399);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .card.dukungan i {
+        background: linear-gradient(135deg, #3b82f6, #60a5fa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .card h3 { font-size: 24px; margin-bottom: 12px; font-weight: 700; color: #111827; }
+    .card p { color: #6b7280; font-size: 15px; }
+
+    /* TRAFIK CARD */
+    .stats-overview {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        margin: 70px 0;
+        flex-wrap: wrap;
+    }
+    .stat-card {
+        background: white;
+        width: 420px;
+        padding: contempla40px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        display: flex;
+        align-items: center;
+        transition: all 0.5s ease;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--gray-200);
+    }
+    .stat-card:hover {
+        transform: translateY(-15px);
+        box-shadow: var(--shadow-lg);
+    }
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 8px;
+        border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .stat-card.pembayaran::before { background: linear-gradient(90deg, #10b981, #34d399); }
+    .stat-card.dukungan::before   { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+
+    .stat-icon { font-size: 70px; margin-right: 30px; opacity: 0.9; }
+    .stat-info h3 { font-size: 22px; font-weight: 700; color: #111827; margin-bottom: 8px; }
+    .stat-value { font-size: 17px; color: #6b7280; margin-bottom: 18px; font-weight: 500; }
+    .stat-bar { width: 100%; height: 16px; background: var(--gray-200); border-radius: 12px; overflow: hidden; margin-bottom: 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); }
+    .stat-fill { height: 100%; width: 0%; border-radius: 12px; transition: width 1.6s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+    .pembayaran-fill { background: linear-gradient(90deg, #10b981, #34d399); }
+    .dukungan-fill   { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+    .stat-percent { font-size: 36px; font-weight: 800; background: linear-gradient(90deg, #1e40af, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* TABEL & RINGKASAN */
+    .table-container, .ringkasan-box {
+        background: white;
+        padding: 35px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        margin-bottom: 40px;
+        border: 1px solid var(--gray-200);
+    }
+    .table-container h2, .ringkasan-box h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+        color: #111827;
+        font-weight: 700;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th { background: linear-gradient(90deg, #1e40af, #3b82f6); color: white; padding: 18px 16px; text-align: left; font-weight: 600; }
+    td { padding: 16px; border-bottom: 1px solid var(--gray-200); transition: background 0.2s; }
+    tr:hover td { background: #f8fafc; }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 992px) {
+        .sidebar { width: 90px; }
+        .sidebar .logo-box h3, .sidebar a span { display: none; }
+        .sidebar a { justify-content: center; padding: 20px; }
+        .sidebar a i { margin: 0; }
+        .content { margin-left: 90px; padding: 30px; }
+    }
+    @media (max-width: 768px) {
+        .stats-overview { gap: 30px; }
+        .stat-card { width: 100%; max-width: 400px; }
+        .card-grid { grid-template-columns: 1fr; }
+        h1 { font-size: 28px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR DENGAN MENU TENTANG KAMI -->
+<div class="sidebar">
+    <div class="logo-box">
+        <img src="{% static 'Gambar_UKK.jpg' %}" alt="Logo">
+        <h3>With Moms SD Bahagia</h3>
+    </div>
+    <a href="#" onclick="showSection('welcome')" class="active"><i class="fas fa-home"></i> <span>Dashboard</span></a>
+    <a href="#" onclick="showSection('ringkasan')"><i class="fas fa-chart-pie"></i> <span>Ringkasan</span></a>
+    <a href="{% url 'pembayaran' %}"><i class="fas fa-money-bill-wave"></i> <span>Pembayaran</span></a>
+    <a href="{% url 'dukungan' %}"><i class="fas fa-hands-helping"></i> <span>Dukungan Sosial</span></a>
+    <a href="{% url 'tentang_kami' %}"><i class="fas fa-info-circle"></i> <span>Tentang Kami</span></a>
+</div>
+
+<div class="content">
+    <h1>Catatan Keuangan With Moms SD Bahagia</h1>
+
+    <!-- WELCOME -->
+    <div id="welcome" class="section active">
+        <div class="welcome-box">
+            <img src="{% static 'Gambar_UKK.jpg' %}" alt="Logo">
+            Selamat Datang Kembali
+        </div>
+
+        <!-- Card Akses Cepat -->
+        <div class="card-grid">
+            <div class="card pembayaran" onclick="window.location.href='{% url 'pembayaran' %}'">
+                <i class="fas fa-money-bill-wave"></i>
+                <h3>Pembayaran</h3>
+                <p>Kelola dan pantau semua iuran siswa</p>
+            </div>
+            <div class="card dukungan" onclick="window.location.href='{% url 'dukungan' %}'">
+                <i class="fas fa-hands-helping"></i>
+                <h3>Dukungan Sosial</h3>
+                <p>Data bantuan dan dukungan sosial siswa</p>
+            </div>
+        </div>
+
+        <!-- TRAFIK PREMIUM -->
+        <div class="stats-overview">
+            <div class="stat-card pembayaran">
+                <div class="stat-icon"><i class="fas fa-money-bill-wave"></i></div>
+                <div class="stat-info">
+                    <h3>Pembayaran</h3>
+                    <div class="stat-value">{{ total_pembayaran }} transaksi</div>
+                    <div class="stat-bar"><div class="stat-fill pembayaran-fill" id="pembayaranFill"></div></div>
+                    <span class="stat-percent">{{ pembayaran_percent|floatformat:0 }}%</span>
+                </div>
+            </div>
+            <div class="stat-card dukungan">
+                <div class="stat-icon"><i class="fas fa-hands-helping"></i></div>
+                <div class="stat-info">
+                    <h3>Dukungan Sosial</h3>
+                    <div class="stat-value">{{ total_dukungan }} transaksi</div>
+                    <div class="stat-bar"><div class="stat-fill dukungan-fill" id="dukunganFill"></div></div>
+                    <span class="stat-percent">{{ dukungan_percent|floatformat:0 }}%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RINGKASAN -->
+    <div id="ringkasan" class="section">
+        <div class="ringkasan-box">
+            <h2>Ringkasan Keuangan</h2>
+            <ul style="font-size:17px;line-height:2.4;color:#374151;">
+                <li><strong>Total Pembayaran:</strong> {{ total_pembayaran }}</li>
+                <li><strong>Total Dukungan Sosial:</strong> {{ total_dukungan }}</li>
+                <li><strong>Sisa Anggaran:</strong> {{ total_sisa }}</li>
+                <li><strong>Total Kegiatan Guru:</strong> {{ total_kegiatan_guru }}</li>
+                <li><strong>Total Kegiatan Orang Tua:</strong> {{ total_kegiatan_ortu }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- TABEL PEMBAYARAN & DUKUNGAN -->
+    <div id="pembayaran" class="section">
+        <div class="table-container">
+            <h2>Data Pembayaran</h2>
+            <table>
+                <thead><tr><th>Nama Siswa</th><th>Kelas</th><th>Jumlah</th><th>Tanggal</th></tr></thead>
+                <tbody>
+                    {% for p in semua_pembayaran %}
+                    <tr><td>{{ p.nama_siswa }}</td><td>{{ p.kelas }}</td><td>Rp {{ p.jumlah|floatformat:0 }}</td><td>{{ p.tanggal|date:"d M Y" }}</td></tr>
+                    {% empty %}<tr><td colspan="4" style="text-align:center;padding:50px;color:#94a3b8;font-size:16px;">Belum ada data pembayaran</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="dukungan" class="section">
+        <div class="table-container">
+            <h2>Data Dukungan Sosial</h2>
+            <table>
+                <thead><tr><th>Deskripsi</th><th>Jumlah</th><th>Nama Siswa</th><th>Kelas</th><th>Tanggal</th></tr></thead>
+                <tbody>
+                    {% for d in semua_dukungan %}
+                    <tr><td>{{ d.deskripsi }}</td><td>Rp {{ d.jumlah|floatformat:0 }}</td><td>{{ d.nama_siswa }}</td><td>{{ d.kelas }}</td><td>{{ d.tanggal|date:"d M Y" }}</td></tr>
+                    {% empty %}<tr><td colspan="5" style="text-align:center;padding:50px;color:#94a3b8;font-size:16px;">Belum ada data dukungan sosial</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+    if (event) event.target.closest('a').classList.add('active');
+}
+
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('pembayaranFill').style.width = '{{ pembayaran_percent }}%';
+        document.getElementById('dukunganFill').style.width = '{{ dukungan_percent }}%';
+    }, 500);
+
+    setInterval(() => {
+        fetch("{% url 'dashboard_data' %}")
+        .then(r => r.json())
+        .then(data => {
+            document.getElementById('pembayaranFill').style.width = data.pembayaran_percent + '%';
+            document.getElementById('dukunganFill').style.width = data.dukungan_percent + '%';
+        });
+    }, 5000);
+});
+</script>
+
+</body>
+</html>

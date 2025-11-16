@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pembayaran - With Moms SD Bahagia</title>
+{% load static %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #0f172a;
+        --success: #10b981;
+        --info: #3b82f6;
+        --gray-50: #f8fafc;
+        --gray-100: #f1f5f9;
+        --gray-200: #e2e8f0;
+        --gray-300: #cbd5e1;
+        --gray-800: #1e293b;
+        --shadow-sm: 0 4px 20px rgba(0,0,0,0.08);
+        --shadow-md: 0 12px 40px rgba(0,0,0,0.12);
+        --shadow-lg: 0 25px 60px rgba(0,0,0,0.18);
+        --radius-lg: 24px;
+        --radius-md: 18px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 50%, #c7d2fe 100%);
+        color: #1e293b;
+        min-height: 100vh;
+        padding: 60px 50px;
+        line-height: 1.6;
+    }
+
+    /* Tombol Kembali - Super Premium */
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 28px;
+        background: white;
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 16px;
+        border-radius: var(--radius-md);
+        text-decoration: none;
+        box-shadow: var(--shadow-sm);
+        border: 1.5px solid var(--gray-200);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        margin-bottom: 50px;
+        backdrop-filter: blur(10px);
+    }
+    .back-btn:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
+        background: #f8fafc;
+        border-color: var(--info);
+        color: var(--info);
+    }
+    .back-btn i { font-size: 20px; transition: transform 0.3s; }
+    .back-btn:hover i { transform: translateX(-4px); }
+
+    /* Judul Halaman - Mewah Banget */
+    .page-title {
+        font-size: 40px;
+        font-weight: 900;
+        background: linear-gradient(90deg, #1e40af, #3b82f6, #6366f1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 16px;
+        letter-spacing: -1px;
+    }
+    .page-subtitle {
+        font-size: 18px;
+        color: #64748b;
+        font-weight: 500;
+        margin-bottom: 50px;
+    }
+
+    /* Card Utama - Glassmorphism + Gradient Border */
+    .main-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid rgba(99, 102, 241, 0.15);
+        position: relative;
+    }
+    .main-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 6px;
+        background: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    /* Header Tabel - Ultra Premium */
+    .table-header {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        color: white;
+        padding: 40px 50px;
+        text-align: center;
+    }
+    .table-header h2 {
+        font-size: 32px;
+        font-weight: 800;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+    }
+    .table-header i {
+        font-size: 38px;
+        background: linear-gradient(135deg, #60a5fa, #34d399);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Tabel Modern */
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 16px;
+    }
+    th {
+        background: var(--gray-800);
+        color: white;
+        padding: 24px 30px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+    }
+    th:first-child { border-radius: 0 0 0 var(--radius-md); }
+    th:last-child { border-radius: 0 0 var(--radius-md) 0; }
+
+    td {
+        padding: 28px 30px;
+        background: white;
+        transition: all 0.3s ease;
+        border-bottom: 1px solid var(--gray-200);
+    }
+    tr:hover td {
+        background: linear-gradient(90deg, #f8fafc, #f0f9ff);
+        transform: scale(1.01);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    /* Highlight Jumlah */
+    .amount {
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--success);
+        letter-spacing: 0.5px;
+    }
+
+    /* Empty State - Sangat Ramah & Cantik */
+    .empty-state {
+        text-align: center;
+        padding: 120px 40px;
+        color: #94a3b8;
+    }
+    .empty-state i {
+        font-size: 90px;
+        margin-bottom: 24px;
+        opacity: 0.2;
+        background: linear-gradient(135deg, #3b82f6, #10b981);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .empty-state h3 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #475569;
+    }
+    .empty-state p {
+        font-size: 17px;
+        max-width: 500px;
+        margin: 0 auto;
+        line-height: 1.7;
+    }
+
+    /* Responsif - Tetap Cantik di HP */
+    @media (max-width: 768px) {
+        body { padding: 30px 20px; }
+        .page-title { font-size: 32px; }
+        .table-header { padding: 30px 20px; }
+        .table-header h2 { font-size: 26px; flex-direction: column; gap: 12px; }
+        th, td { padding: 16px 20px; font-size: 14px; }
+        .amount { font-size: 16px; }
+        tr:hover td { transform: none; }
+    }
+</style>
+</head>
+<body>
+
+<a href="{% url 'dashboard' %}" class="back-btn">
+    Kembali ke Dashboard
+</a>
+
+<div class="page-title">Pembayaran Siswa</div>
+<div class="page-subtitle">Daftar lengkap semua transaksi iuran dan pembayaran</div>
+
+<div class="main-card">
+    <div class="table-header">
+        <h2>Semua Transaksi Pembayaran</h2>
+    </div>
+
+    {% if semua_pembayaran %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>Jumlah</th>
+                <th>Tanggal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in semua_pembayaran %}
+            <tr>
+                <td><strong>{{ p.nama_siswa }}</strong></td>
+                <td><span style="color:#64748b;">{{ p.kelas }}</span></td>
+                <td class="amount">Rp {{ p.jumlah|floatformat:0 }}</td>
+                <td style="color:#475569;font-weight:500;">{{ p.tanggal|date:"d F Y" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <div>Belum Ada Transaksi</div>
+        <h3>Belum ada data pembayaran</h3>
+        <p>Semua pembayaran siswa akan muncul di sini secara otomatis ketika sudah tercatat. Yuk mulai input data!</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
