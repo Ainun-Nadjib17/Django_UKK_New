@@ -1,11 +1,21 @@
 from django.db import models
+from django.contrib.auth.models import User
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+
+
+def kegiatan_guru(request):
+    data = KegiatanGuru.objects.all().order_by('-tanggal')
+    return render(request, 'kegiatan_guru.html', {'data': data})
+
+def kegiatan_ortu(request):
+    data = KegiatanOrtuSiswa.objects.all().order_by('-tanggal')
+    return render(request, 'kegiatan_ortu.html', {'data': data})
 
 class Pembayaran(models.Model):
     nama_pembayar = models.CharField(max_length=100)
     jumlah = models.IntegerField()
     tanggal = models.DateField()
-
-    # Field tambahan agar sama seperti DukunganSosial
     nama_siswa = models.CharField(max_length=100, null=True, blank=True)
     kelas = models.CharField(max_length=10, null=True, blank=True)
     nama_ortu = models.CharField(max_length=100, null=True, blank=True)
@@ -16,13 +26,10 @@ class Pembayaran(models.Model):
         return f"{self.nama_pembayar} - {self.jumlah}"
 
 
-
 class DukunganSosial(models.Model):
     deskripsi = models.CharField(max_length=255)
     jumlah = models.IntegerField()
     tanggal = models.DateField(auto_now_add=True)
-
-    # Field tambahan
     nama_siswa = models.CharField(max_length=100, null=True, blank=True)
     kelas = models.CharField(max_length=10, null=True, blank=True)
     nama_ortu = models.CharField(max_length=100, null=True, blank=True)
@@ -59,3 +66,26 @@ class KegiatanOrtuSiswa(models.Model):
     def __str__(self):
         return self.nama_kegiatan
 
+
+# ProfilSiswa di level atas
+class ProfilSiswa(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    nama_siswa = models.CharField(max_length=100)
+    nama_ortu = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.nama_siswa
+
+
+# Signal: buat profil otomatis ketika user dibuat
+@receiver(post_save, sender=User)
+def create_user_profile(sender, instance, created, **kwargs):
+    if created:
+        ProfilSiswa.objects.create(user=instance, nama_siswa=instance.username, nama_ortu='')
+
+
+# Signal: save profil hanya kalau profil ada
+@receiver(post_save, sender=User)
+def save_user_profile(sender, instance, **kwargs):
+    if hasattr(instance, 'profilsiswa'):
+        instance.profilsiswa.save()

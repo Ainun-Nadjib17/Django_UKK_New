@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Pengguna</title>
+</head>
+<body>
+
+<h2>Edit User</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <label>Username</label>
+    <input type="text" name="username" value="{{ user.username }}" required>
+
+    <label>Password Baru (optional)</label>
+    <input type="password" name="password" placeholder="Kosongkan jika tidak mengubah">
+
+    <button type="submit">Simpan Perubahan</button>
+</form>
+
+</body>
+</html>

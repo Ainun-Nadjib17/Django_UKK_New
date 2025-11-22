@@ -1,0 +1,53 @@
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Pengeluaran Kegiatan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+<div class="max-w-4xl mx-auto p-6">
+    <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">Daftar Pengeluaran Kegiatan</h2>
+    
+    <div class="grid gap-4 md:gap-6">
+        {% for item in data %}
+            <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 border border-gray-100 overflow-hidden">
+                <div class="p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <!-- Nama Kegiatan -->
+                    <div class="flex-1">
+                        <h3 class="text-lg font-semibold text-gray-900 leading-tight">
+                            {{ item.nama_kegiatan }}
+                        </h3>
+                    </div>
+
+                    <!-- Pengeluaran (PAKAI intcomma) -->
+                    <div class="text-right">
+                        <span class="inline-block px-4 py-2 bg-amber-50 text-amber-700 font-bold text-lg rounded-lg">
+                            Rp {{ item.pengeluaran|intcomma }}
+                        </span>
+                    </div>
+
+                    <!-- Tanggal -->
+                    <div class="text-sm text-gray-500 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>{{ item.tanggal }}</span>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if not data %}
+        <div class="text-center py-12">
+            <p class="text-gray-500 text-lg">Belum ada data pengeluaran kegiatan.</p>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
